@@ -471,7 +471,14 @@
       var isGoogle = /^https:\/\/script\.google(usercontent)?\.com\//.test(endpoint);
       var headers = isGoogle ? { 'Content-Type': 'text/plain;charset=utf-8' } : { 'Content-Type': 'application/json', Accept: 'application/json' };
       fetch(endpoint, { method: 'POST', headers: headers, body: JSON.stringify(p) })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); showDone(p, 'sent'); })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.text().then(function (t) {
+            var d = null; try { d = JSON.parse(t); } catch (e) { /* non-JSON endpoints: trust HTTP status */ }
+            if (d && d.ok === false) throw new Error(d.error || 'Endpoint reported an error');
+            showDone(p, 'sent');
+          });
+        })
         .catch(function () { showDone(p, 'error'); })
         .then(function () { btn.disabled = false; btn.textContent = label; });
     });
