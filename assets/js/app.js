@@ -467,7 +467,10 @@
       if (!endpoint) { showDone(p, 'manual'); return; }
       var btn = $('#submitBtn'), label = btn.textContent;
       btn.disabled = true; btn.textContent = 'Sending…';
-      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(p) })
+      // Google Apps Script web apps don't answer CORS preflight requests, so send a "simple" request (text/plain).
+      var isGoogle = /^https:\/\/script\.google(usercontent)?\.com\//.test(endpoint);
+      var headers = isGoogle ? { 'Content-Type': 'text/plain;charset=utf-8' } : { 'Content-Type': 'application/json', Accept: 'application/json' };
+      fetch(endpoint, { method: 'POST', headers: headers, body: JSON.stringify(p) })
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); showDone(p, 'sent'); })
         .catch(function () { showDone(p, 'error'); })
         .then(function () { btn.disabled = false; btn.textContent = label; });
