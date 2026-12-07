@@ -12,7 +12,7 @@ window.AZUBI_CONFIG = {
   // Optional: a form endpoint that accepts JSON via POST (Formspree, Getform,
   // a Zapier/Make webhook, your own API...). When set, "Send me the CVs"
   // submits directly. When empty, the employer chooses WhatsApp or email.
-  formEndpoint: "",
+  formEndpoint: "https://script.google.com/macros/s/AKfycbzRXTymvPCAdL0hGtrA5fls6hKC-z0c3selgLHxwUdbxphvosML-RKkdzHRJkgR6Rtx2w/exec",
 
   // Optional employer testimonial. Shown on the pages only when "quote" is filled in.
   testimonial: { quote: "", name: "", title: "", company: "" },
