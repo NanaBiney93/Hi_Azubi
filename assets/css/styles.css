@@ -264,3 +264,7 @@ body.modal-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.site-header,.fab,.request,.toast{display:none}}
 .quote[hidden]{display:none}
+
+.brand img{height:20px;width:auto;display:block}
+.brand small{padding-bottom:0;align-self:center}
+@media (max-width:420px){.brand img{height:16px}}
